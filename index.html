@@ -1,0 +1,1921 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WireGuard4582 | پنل مدیریت کانفیگ (@WireGuard4582)</title>
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- بارگذاری فونت فارسی Vazirmatn و Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* تنظیمات پایه و تایپوگرافی فارسی راست‌به‌چپ با پالت تیره و نئونی */
+    * {
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', 'Inter', Tahoma, system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #050814;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #050814;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.2) 0%, transparent 44%),
+        radial-gradient(circle at 50% 96%, rgba(10, 16, 38, 0.98) 0%, #050814 75%);
+      background-attachment: fixed;
+    }
+
+    /* کارت‌های شیشه‌ای تیره (#0a1026 و #0f172a) با حاشیه نئونی آبی و بنفش */
+    .glass-card {
+      background: rgba(10, 16, 38, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.42);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(56, 189, 248, 0.12);
+    }
+
+    /* فیلدهای ورودی شیشه‌ای */
+    .glass-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+    }
+
+    .glass-input option {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    /* دکمه اصلی نئونی آبی و بنفش */
+    .btn-neon {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 4px 22px rgba(56, 189, 248, 0.34), 0 0 18px rgba(168, 85, 247, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(56, 189, 248, 0.46), 0 0 24px rgba(168, 85, 247, 0.42);
+    }
+
+    .neon-title {
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* دکمه دانلود کانفیگ در نمای لینک ساب */
+    .btn-sub-download {
+      background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 52%, #a855f7 100%);
+      box-shadow: 0 6px 26px rgba(56, 189, 248, 0.36), 0 0 22px rgba(168, 85, 247, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-sub-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 34px rgba(56, 189, 248, 0.5), 0 0 30px rgba(168, 85, 247, 0.45);
+    }
+
+    /* حلقه نئونی نمایش حجم در صفحه ساب */
+    .neon-ring {
+      background: conic-gradient(#38bdf8 0deg 235deg, #a855f7 235deg 315deg, rgba(255, 255, 255, 0.08) 315deg 360deg);
+    }
+
+    /* وضعیت تب فعال */
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2) 0%, rgba(168, 85, 247, 0.18) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.22s ease forwards;
+    }
+
+    .dir-ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* لایه مودال‌ها */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 6, 16, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- کانتینر پیام‌های اعلان (Toast) -->
+  <div id="toastContainer" style="position:fixed;top:16px;left:16px;z-index:999;display:flex;flex-direction:column;gap:8px;max-width:360px;width:calc(100% - 32px);pointer-events:none;"></div>
+
+  <!-- ================= صفحه ورود امن (بدون تگ form برای جلوگیری از رفرش) ================= -->
+  <section id="loginScreen" style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1rem;">
+    <div class="glass-card w-full max-w-md p-7 sm:p-9 relative overflow-hidden fade-in">
+      <div style="position:absolute;top:-55px;right:-55px;width:150px;height:150px;border-radius:999px;background:rgba(56,189,248,0.18);filter:blur(48px);pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-55px;left:-55px;width:150px;height:150px;border-radius:999px;background:rgba(168,85,247,0.22);filter:blur(48px);pointer-events:none;"></div>
+
+      <div class="text-center mb-7 relative">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#a855f7);box-shadow:0 8px 28px rgba(56,189,248,0.32);">
+          <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-extrabold neon-title">WireGuard4582</h1>
+        <p class="text-slate-400 text-sm mt-2">ورود امن به پنل مدیریت</p>
+        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 dir-ltr">
+          @WireGuard4582
+        </div>
+      </div>
+
+      <div class="space-y-4 relative">
+        <div>
+          <label for="loginUsername" class="block text-xs font-medium text-slate-300 mb-1.5">نام کاربری</label>
+          <input id="loginUsername" type="text" autocomplete="username" class="glass-input dir-ltr" placeholder="نام کاربری را وارد کنید" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-medium text-slate-300 mb-1.5">رمز عبور</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" class="glass-input dir-ltr" placeholder="رمز عبور را وارد کنید" />
+        </div>
+
+        <div id="loginError" style="display:none;" class="text-xs text-red-300 bg-red-500/15 border border-red-500/35 rounded-xl px-3 py-2.5 text-center">
+          نام کاربری یا رمز عبور اشتباه است.
+        </div>
+
+        <button type="button" id="loginBtn" onclick="doLogin()" class="btn-neon w-full py-3.5 text-sm mt-2">
+          ورود به پنل
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= محیط اصلی پنل مدیریت ================= -->
+  <div id="appScreen" style="display:none;min-height:100vh;" class="flex-col lg:flex-row w-full">
+
+    <!-- سایدبار دسکتاپ -->
+    <aside class="hidden lg:flex lg:flex-col w-72 shrink-0 p-4 sticky top-0 h-screen">
+      <div class="glass-card flex-1 flex flex-col justify-between p-5">
+        <div>
+          <div class="flex items-center gap-3 pb-4 mb-4 border-b border-white/10">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#38bdf8,#a855f7);">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-lg font-extrabold neon-title truncate">WireGuard4582</h2>
+              <p class="text-[11px] text-slate-400 truncate">پنل مدیریت کانفیگ</p>
+            </div>
+          </div>
+
+          <!-- نمایش آیدی کانال در پنل -->
+          <div class="mb-4 px-3 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-between text-xs">
+            <span class="text-slate-400">کانال رسمی</span>
+            <span class="sidebar-channel font-bold text-cyan-300 dir-ltr">@WireGuard4582</span>
+          </div>
+
+          <nav class="space-y-2">
+            <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              داشبورد
+            </button>
+            <button type="button" data-tab="create" onclick="switchTab('create')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              ساخت کانفیگ
+            </button>
+            <button type="button" data-tab="configs" onclick="switchTab('configs')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              کانفیگ‌ها
+            </button>
+            <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              تنظیمات
+            </button>
+          </nav>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-white/10">
+          <div class="sidebar-channel text-center text-[11px] text-cyan-300 font-semibold dir-ltr">@WireGuard4582</div>
+          <button type="button" onclick="doLogout()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            خروج
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- هدر موبایل -->
+    <header class="lg:hidden sticky top-0 z-40 px-4 py-3 flex items-center justify-between border-b border-white/10" style="background:rgba(5,8,20,0.92);backdrop-filter:blur(14px);">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#38bdf8,#a855f7);">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-extrabold neon-title leading-none">WireGuard4582</h2>
+          <p class="text-[10px] text-slate-400 mt-0.5">پنل مدیریت کانفیگ • <span class="sidebar-channel text-cyan-300 dir-ltr">@WireGuard4582</span></p>
+        </div>
+      </div>
+      <button type="button" onclick="doLogout()" class="text-xs px-3 py-1.5 rounded-lg bg-red-500/15 text-red-300 border border-red-500/25 cursor-pointer">
+        خروج
+      </button>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 max-w-7xl w-full mx-auto flex flex-col justify-between">
+
+      <!-- ===== تب ۱: داشبورد ===== -->
+      <section id="tab-dashboard" class="tab-panel fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white">WireGuard4582</h1>
+              <span class="sidebar-channel text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 dir-ltr">@WireGuard4582</span>
+            </div>
+            <p class="text-sm text-slate-400 mt-1">پنل مدیریت کانفیگ — نمای کلی و دسترسی سریع</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="switchTab('create')" class="btn-neon px-5 py-2.5 text-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              ساخت کانفیگ
+            </button>
+            <button type="button" onclick="switchTab('configs')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 transition cursor-pointer">
+              مشاهده کانفیگ‌ها
+            </button>
+          </div>
+        </div>
+
+        <!-- کارت‌های آماری بر اساس وضعیت واقعی پنل -->
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-400">کل کانفیگ‌ها</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+            </div>
+            <div id="statTotalConfigs" class="text-3xl font-extrabold text-white">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">مجموع کانفیگ‌های پنل</div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-400">کانفیگ‌های فعال</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <div id="statActiveConfigs" class="text-3xl font-extrabold text-emerald-400">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">در وضعیت آماده</div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-400">حجم ثبت‌شده</span>
+              <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+              </div>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="statTotalVolume" class="text-2xl font-extrabold text-purple-300">نامحدود</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">حجم پنل نامحدود</div>
+          </div>
+
+          <div class="glass-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-slate-400">تعداد سرورها</span>
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+              </div>
+            </div>
+            <div id="statTotalServers" class="text-3xl font-extrabold text-cyan-300">4</div>
+            <div class="text-[11px] text-slate-500 mt-1">سرورهای تعریف‌شده</div>
+          </div>
+        </div>
+
+        <!-- آخرین کانفیگ‌ها -->
+        <div class="glass-card p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white">آخرین کانفیگ‌ها</h3>
+            <button type="button" onclick="switchTab('configs')" class="text-xs text-cyan-300 hover:underline cursor-pointer">مشاهده کانفیگ‌ها ←</button>
+          </div>
+          <div id="recentConfigsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ===== تب ۲: ساخت کانفیگ ===== -->
+      <section id="tab-create" class="tab-panel fade-in space-y-6" style="display:none;">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">ساخت کانفیگ</h1>
+          <p class="text-sm text-slate-400 mt-1">مشخصات کانفیگ WireGuard را تکمیل و به پنل اضافه کنید</p>
+        </div>
+
+        <div class="glass-card p-5 sm:p-7 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="cfgName" class="block text-xs font-medium text-slate-300 mb-1.5">نام کانفیگ</label>
+              <input id="cfgName" type="text" class="glass-input" placeholder="مثال: WG_Tunnel_01" />
+            </div>
+
+            <div>
+              <label for="cfgServer" class="block text-xs font-medium text-slate-300 mb-1.5">نوع سرور</label>
+              <select id="cfgServer" class="glass-input cursor-pointer"></select>
+            </div>
+
+            <div>
+              <label for="cfgVolume" class="block text-xs font-medium text-slate-300 mb-1.5">حجم برحسب GB</label>
+              <input id="cfgVolume" type="number" min="1" max="5000" value="8" class="glass-input" />
+            </div>
+
+            <div>
+              <label for="cfgDays" class="block text-xs font-medium text-slate-300 mb-1.5">اعتبار برحسب روز</label>
+              <input id="cfgDays" type="number" min="1" max="3650" value="30" class="glass-input" />
+            </div>
+
+            <div>
+              <label for="cfgUsers" class="block text-xs font-medium text-slate-300 mb-1.5">تعداد کاربران</label>
+              <input id="cfgUsers" type="number" min="1" max="100" value="1" class="glass-input" />
+            </div>
+
+            <div>
+              <label for="cfgSim" class="block text-xs font-medium text-slate-300 mb-1.5">انتخاب سیم‌کارت</label>
+              <select id="cfgSim" class="glass-input cursor-pointer">
+                <option value="همراه اول">همراه اول</option>
+                <option value="ایرانسل">ایرانسل</option>
+                <option value="رایتل">رایتل</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="cfgBase" class="block text-xs font-medium text-slate-300 mb-1.5">انتخاب کانفیگ پایه</label>
+              <select id="cfgBase" class="glass-input cursor-pointer">
+                <option value="تانل">تانل</option>
+                <option value="تانل _مستقیم">تانل _مستقیم</option>
+                <option value="مستقیم">مستقیم</option>
+                <option value="اسپوف">اسپوف</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="createNewConfig()" class="btn-neon w-full sm:w-auto px-8 py-3.5 text-sm">
+              ساخت و افزودن به پنل
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== تب ۳: کانفیگ‌ها ===== -->
+      <section id="tab-configs" class="tab-panel fade-in space-y-6" style="display:none;">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">کانفیگ‌ها</h1>
+            <p class="text-sm text-slate-400 mt-1">مدیریت کانفیگ‌ها، لینک ساب، بارکد، کپی و دانلود فایل .conf</p>
+          </div>
+          <button type="button" onclick="switchTab('create')" class="btn-neon px-5 py-2.5 text-sm self-start sm:self-auto">
+            + ساخت کانفیگ
+          </button>
+        </div>
+
+        <div class="glass-card p-4 flex flex-col sm:flex-row gap-3">
+          <input id="searchConfigsInput" type="text" oninput="renderConfigsGrid()" class="glass-input flex-1" placeholder="جستجو بر اساس نام، سرور یا سیم‌کارت..." />
+          <div class="flex gap-2">
+            <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer">همه</button>
+            <button type="button" data-filter="active" onclick="setFilter('active')" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 cursor-pointer">فعال</button>
+            <button type="button" data-filter="disabled" onclick="setFilter('disabled')" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 cursor-pointer">غیرفعال</button>
+          </div>
+        </div>
+
+        <div id="configsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ===== تب ۴: تنظیمات ===== -->
+      <section id="tab-settings" class="tab-panel fade-in space-y-6" style="display:none;">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">تنظیمات</h1>
+          <p class="text-sm text-slate-400 mt-1">تنظیمات پنل، اطلاعات ورود، سرورها، DNS، کاربران و پشتیبان‌گیری JSON</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- تنظیمات DNS و کانال -->
+          <div class="glass-card p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-white border-b border-white/10 pb-3">تنظیمات DNS و کانال</h3>
+            <div>
+              <label for="setDefaultDns" class="block text-xs text-slate-400 mb-1">DNS پیش‌فرض کانفیگ‌ها</label>
+              <input id="setDefaultDns" type="text" class="glass-input dir-ltr" />
+            </div>
+            <div>
+              <label for="setPanelChannel" class="block text-xs text-slate-400 mb-1">شناسه کانال در پنل و لینک ساب</label>
+              <input id="setPanelChannel" type="text" class="glass-input dir-ltr" value="@WireGuard4582" />
+            </div>
+            <button type="button" onclick="saveDnsSettings()" class="btn-neon px-5 py-2.5 text-sm">
+              ذخیره تنظیمات
+            </button>
+          </div>
+
+          <!-- مدیریت اطلاعات ورود -->
+          <div class="glass-card p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-bold text-white border-b border-white/10 pb-3">مدیریت اطلاعات ورود</h3>
+            <div>
+              <label for="setAdminUser" class="block text-xs text-slate-400 mb-1">نام کاربری مدیر</label>
+              <input id="setAdminUser" type="text" class="glass-input dir-ltr" />
+            </div>
+            <div>
+              <label for="setAdminPass" class="block text-xs text-slate-400 mb-1">رمز عبور جدید</label>
+              <input id="setAdminPass" type="password" class="glass-input dir-ltr" placeholder="برای تغییر، رمز جدید را وارد کنید" />
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="saveCredentials()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-cyan-300 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 transition cursor-pointer">
+                بروزرسانی اطلاعات ورود
+              </button>
+              <button type="button" onclick="doLogout()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-red-300 bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 transition cursor-pointer">
+                خروج
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- پشتیبان‌گیری و بازیابی JSON -->
+        <div class="glass-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">پشتیبان‌گیری و بازیابی JSON</h3>
+              <p class="text-xs text-slate-400 mt-0.5">خروجی گرفتن یا بازگردانی نسخه پشتیبان تنظیمات، سرورها و کانفیگ‌ها</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportJsonBackup()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 cursor-pointer">
+                دانلود پشتیبان JSON
+              </button>
+              <button type="button" onclick="triggerJsonImport()" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 cursor-pointer">
+                بازیابی فایل JSON
+              </button>
+              <button type="button" onclick="resetPanelData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer">
+                بازنشانی به حالت اولیه
+              </button>
+              <input id="jsonRestoreInput" type="file" accept=".json,application/json" style="display:none;" onchange="handleJsonFileSelect(event)" />
+            </div>
+          </div>
+          <div id="usersSummaryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- مدیریت سرورها -->
+        <div class="glass-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">مدیریت سرورها</h3>
+              <p class="text-xs text-slate-400 mt-0.5">وضعیت واقعی: حالت کلاینت‌ساید (سرور زنده متصل نیست)</p>
+            </div>
+            <button type="button" onclick="openAddServerModal()" class="text-xs px-3.5 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/35 hover:bg-purple-500/30 cursor-pointer">
+              + افزودن سرور
+            </button>
+          </div>
+          <div id="serversList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- فوتر پنل همراه با آیدی کانال -->
+      <footer class="mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <span>WireGuard4582 • پنل مدیریت کانفیگ</span>
+        <span class="sidebar-channel text-cyan-300 font-semibold dir-ltr">@WireGuard4582</span>
+      </footer>
+    </main>
+
+    <!-- منوی پایین موبایل -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 px-1.5 py-2 flex justify-around items-center" style="background:rgba(10,16,38,0.96);backdrop-filter:blur(14px);">
+      <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        داشبورد
+      </button>
+      <button type="button" data-tab="create" onclick="switchTab('create')" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        ساخت کانفیگ
+      </button>
+      <button type="button" data-tab="configs" onclick="switchTab('configs')" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        کانفیگ‌ها
+      </button>
+      <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        تنظیمات
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= مودال لینک ساب (اشتراک) اختصاصی ================= -->
+  <div id="subModal" class="modal-backdrop">
+    <div class="glass-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-5 fade-in relative">
+      <button type="button" onclick="closeModal('subModal')" class="w-8 h-8 rounded-lg bg-white/10 text-slate-300 hover:bg-white/20 cursor-pointer float-left">✕</button>
+
+      <!-- هدر لینک ساب: آیدی کانال + نام کانفیگ در بالا + وضعیت فعال/غیرفعال -->
+      <div class="text-center space-y-2 pt-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-purple-500/15 text-purple-300 border border-purple-500/30 dir-ltr">
+          <span id="subChannelBadge">@WireGuard4582</span>
+        </div>
+        <h2 id="subConfigTitle" class="text-2xl sm:text-3xl font-extrabold text-white">نام کانفیگ</h2>
+        <div id="subStatusBadge" class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          فعال
+        </div>
+
+        <!-- لینک ساب اشتراکی و دکمه کپی لینک ساب -->
+        <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+          <input id="subShareUrlInput" type="text" readonly class="glass-input font-mono text-[11px] dir-ltr text-cyan-200 py-2 px-3 max-w-md" />
+          <button type="button" onclick="copyText(document.getElementById('subShareUrlInput').value, 'لینک ساب در کلیپ‌بورد کپی شد.')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 hover:bg-cyan-500/30 cursor-pointer shrink-0">
+            کپی لینک ساب
+          </button>
+        </div>
+      </div>
+
+      <!-- کارت‌های اطلاعات کانفیگ: لوکیشن + اعتبار و زمان + حجم کانفیگ + تاریخ، روز و زمان -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- کارت لوکیشن -->
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-cyan-500/25 flex flex-col justify-between space-y-2">
+          <div class="text-xs text-slate-400">لوکیشن کانفیگ‌ها</div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="subPrimaryLocation" class="text-lg font-extrabold text-white">-</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">WireGuard</span>
+          </div>
+          <div id="subLocationsList" class="text-[11px] text-slate-400 leading-relaxed">-</div>
+          <div class="flex items-center gap-1.5 pt-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+          </div>
+        </div>
+
+        <!-- کارت اعتبار و زمان -->
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-purple-500/25 flex flex-col justify-between space-y-2">
+          <div class="text-xs text-slate-400">اعتبار اشتراک و زمان</div>
+          <div class="flex items-baseline gap-2">
+            <span id="subRemainingDaysNum" class="text-3xl font-extrabold text-cyan-300">30</span>
+            <span class="text-xs text-slate-300">روز اعتبار باقی‌مانده</span>
+          </div>
+          <div id="subRemainingDaysText" class="text-[11px] text-purple-300">مدت اعتبار: 30 روز</div>
+        </div>
+
+        <!-- کارت حجم کانفیگ با حلقه نئونی -->
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-cyan-500/25 flex items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="text-xs text-slate-400">حجم کانفیگ</div>
+            <div id="subVolumeValue" class="text-xl font-extrabold text-white">8 GB</div>
+            <div id="subTotalPanelVolume" class="text-[11px] text-cyan-300">حجم پنل: نامحدود</div>
+            <div class="w-36 h-2 rounded-full bg-slate-800 overflow-hidden mt-1">
+              <div class="h-full w-4/5 rounded-full" style="background:linear-gradient(90deg,#38bdf8,#a855f7);"></div>
+            </div>
+          </div>
+          <div class="w-20 h-20 rounded-full neon-ring p-1.5 shrink-0 flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-slate-950 flex flex-col items-center justify-center text-center">
+              <span id="subVolumeBadgeNum" class="text-sm font-extrabold text-cyan-300 leading-none">8</span>
+              <span class="text-[10px] text-slate-400 mt-0.5">GB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- کارت تاریخ، روز و زمان -->
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-purple-500/25 flex flex-col justify-between space-y-1.5">
+          <div class="text-xs text-slate-400">تاریخ، روز و زمان</div>
+          <div id="subDayName" class="text-sm font-extrabold text-white">-</div>
+          <div id="subDateValue" class="text-xs font-semibold text-cyan-300">-</div>
+          <div id="subTimeValue" class="text-xs font-mono text-purple-300 dir-ltr">-</div>
+        </div>
+      </div>
+
+      <!-- نمودار نئونی پراکندگی لوکیشن‌ها -->
+      <div class="p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-white">پراکندگی لوکیشن‌ها</span>
+          <span id="subChartChannel" class="text-cyan-300 dir-ltr">@WireGuard4582</span>
+        </div>
+        <div class="grid grid-cols-12 gap-1.5 h-12 items-end px-1">
+          <div class="h-7 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-11 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-8 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-12 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-6 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-10 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-9 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-11 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-7 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-10 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-8 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+          <div class="h-12 rounded-full" style="background:linear-gradient(180deg,#38bdf8,#a855f7);"></div>
+        </div>
+      </div>
+
+      <!-- دکمه اصلی دانلود کانفیگ (فقط با پسوند .conf) -->
+      <button type="button" onclick="downloadActiveSubConf()" class="btn-sub-download w-full py-4 px-5 rounded-2xl text-sm font-extrabold text-white flex items-center justify-center gap-2.5 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        دانلود کانفیگ
+      </button>
+
+      <!-- بخش سرورها در پایین صفحه ساب -->
+      <div class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">سرورها</h3>
+          <span class="text-[11px] text-cyan-300">فرمت واقعی .conf</span>
+        </div>
+        <div id="subServersContainer" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال بارکد کانفیگ و جزئیات ================= -->
+  <div id="qrModal" class="modal-backdrop">
+    <div class="glass-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 id="qrModalTitle" class="text-lg font-bold text-white">بارکد کانفیگ</h3>
+          <span class="sidebar-channel text-[11px] text-cyan-300 dir-ltr">@WireGuard4582</span>
+        </div>
+        <button type="button" onclick="closeModal('qrModal')" class="w-8 h-8 rounded-lg bg-white/10 text-slate-300 hover:bg-white/20 cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+        <div class="bg-slate-950/75 p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400">سرور</div>
+          <div id="qrModalServer" class="text-xs font-bold text-cyan-300 mt-1">-</div>
+        </div>
+        <div class="bg-slate-950/75 p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400">حجم</div>
+          <div id="qrModalVolume" class="text-xs font-bold text-purple-300 mt-1">-</div>
+        </div>
+        <div class="bg-slate-950/75 p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400">اعتبار</div>
+          <div id="qrModalDays" class="text-xs font-bold text-emerald-300 mt-1">-</div>
+        </div>
+        <div class="bg-slate-950/75 p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400">سیم‌کارت</div>
+          <div id="qrModalSim" class="text-xs font-bold text-amber-300 mt-1">-</div>
+        </div>
+      </div>
+      <div class="flex justify-center py-2">
+        <canvas id="qrCanvas" width="220" height="220" class="rounded-xl bg-white p-2 shadow-lg"></canvas>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1.5">متن کانفیگ (.conf)</label>
+        <textarea id="qrModalText" readonly rows="8" class="glass-input font-mono text-xs dir-ltr leading-relaxed"></textarea>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2.5">
+        <button type="button" onclick="copyText(document.getElementById('qrModalText').value)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 cursor-pointer">
+          کپی کانفیگ
+        </button>
+        <button type="button" onclick="downloadActiveModalConf()" class="btn-neon px-5 py-2.5 text-sm">
+          دانلود کانفیگ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال ویرایش کانفیگ ================= -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="glass-card w-full max-w-lg p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold text-white">ویرایش کانفیگ</h3>
+        <button type="button" onclick="closeModal('editModal')" class="w-8 h-8 rounded-lg bg-white/10 text-slate-300 hover:bg-white/20 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <input id="editCfgId" type="hidden" />
+        <div>
+          <label for="editCfgName" class="block text-xs text-slate-400 mb-1">نام کانفیگ</label>
+          <input id="editCfgName" type="text" class="glass-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editCfgVolume" class="block text-xs text-slate-400 mb-1">حجم (GB)</label>
+            <input id="editCfgVolume" type="number" min="1" class="glass-input" />
+          </div>
+          <div>
+            <label for="editCfgDays" class="block text-xs text-slate-400 mb-1">اعتبار (روز)</label>
+            <input id="editCfgDays" type="number" min="1" class="glass-input" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editCfgUsers" class="block text-xs text-slate-400 mb-1">تعداد کاربران</label>
+            <input id="editCfgUsers" type="number" min="1" class="glass-input" />
+          </div>
+          <div>
+            <label for="editCfgSim" class="block text-xs text-slate-400 mb-1">سیم‌کارت</label>
+            <select id="editCfgSim" class="glass-input">
+              <option value="همراه اول">همراه اول</option>
+              <option value="ایرانسل">ایرانسل</option>
+              <option value="رایتل">رایتل</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="editCfgBase" class="block text-xs text-slate-400 mb-1">انتخاب کانفیگ پایه</label>
+          <select id="editCfgBase" class="glass-input">
+            <option value="تانل">تانل</option>
+            <option value="تانل _مستقیم">تانل _مستقیم</option>
+            <option value="مستقیم">مستقیم</option>
+            <option value="اسپوف">اسپوف</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 rounded-xl text-sm bg-white/10 text-slate-300 cursor-pointer">انصراف</button>
+          <button type="button" onclick="saveEditConfig()" class="btn-neon px-5 py-2 text-sm">ذخیره تغییرات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال افزودن / ویرایش سرور ================= -->
+  <div id="serverModal" class="modal-backdrop">
+    <div class="glass-card w-full max-w-md p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 id="serverModalTitle" class="text-lg font-bold text-white">افزودن سرور</h3>
+        <button type="button" onclick="closeModal('serverModal')" class="w-8 h-8 rounded-lg bg-white/10 text-slate-300 hover:bg-white/20 cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <input id="srvEditId" type="hidden" />
+        <div>
+          <label for="srvNameInput" class="block text-xs text-slate-400 mb-1">نام سرور / لوکیشن</label>
+          <input id="srvNameInput" type="text" class="glass-input" placeholder="مثال: آلمان تانل" />
+        </div>
+        <div>
+          <label for="srvEndpointInput" class="block text-xs text-slate-400 mb-1">Endpoint (Host:Port)</label>
+          <input id="srvEndpointInput" type="text" class="glass-input dir-ltr" placeholder="de2.example.com:51820" />
+        </div>
+        <div>
+          <label for="srvPubKeyInput" class="block text-xs text-slate-400 mb-1">Public Key سرور</label>
+          <input id="srvPubKeyInput" type="text" class="glass-input dir-ltr font-mono text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('serverModal')" class="px-4 py-2 rounded-xl text-sm bg-white/10 text-slate-300 cursor-pointer">انصراف</button>
+          <button type="button" onclick="saveServer()" class="btn-neon px-5 py-2 text-sm">ذخیره سرور</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= مودال تأیید حذف ================= -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="glass-card w-full max-w-sm p-6 text-center space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+      </div>
+      <h3 class="text-base font-bold text-white">تأیید عملیات</h3>
+      <p id="confirmMessage" class="text-xs text-slate-300 leading-relaxed">آیا مطمئن هستید؟</p>
+      <div class="flex justify-center gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('confirmModal'); pendingConfirmAction = null;" class="px-5 py-2 rounded-xl text-sm bg-white/10 text-slate-300 cursor-pointer">انصراف</button>
+        <button type="button" onclick="executeConfirm()" class="px-5 py-2 rounded-xl text-sm font-bold bg-red-500 hover:bg-red-600 text-white cursor-pointer">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= اسکریپت اصلی پنل WireGuard4582 ================= -->
+  <script>
+    var STORAGE_KEY = 'wg4582_panel_state_v8';
+    var AUTH_KEY = 'wg4582_panel_auth_v8';
+    var currentFilter = 'all';
+    var activeModalConfigId = null;
+    var activeSubConfigId = null;
+    var activeSubPayload = null;
+    var pendingConfirmAction = null;
+
+    /* توابع ایمن دسترسی به localStorage و sessionStorage با try/catch */
+    function safeGet(storage, key) {
+      try {
+        return storage ? storage.getItem(key) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSet(storage, key, val) {
+      try {
+        if (storage) storage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function safeRemove(storage, key) {
+      try {
+        if (storage) storage.removeItem(key);
+      } catch (e) {}
+    }
+
+    /* تولید کلید استاندارد ۳۲ بایتی Base64 برای WireGuard */
+    function generateKey() {
+      var bytes = new Uint8Array(32);
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (var i = 0; i < 32; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+      } catch (e) {
+        for (var j = 0; j < 32; j++) bytes[j] = Math.floor(Math.random() * 256);
+      }
+      var bin = '';
+      for (var k = 0; k < bytes.length; k++) bin += String.fromCharCode(bytes[k]);
+      return btoa(bin);
+    }
+
+    /* تولید آدرس IP کلاینت WireGuard در بازه 10.66.0.x/32 */
+    function generateIP(idx) {
+      var host = 2 + (Number(idx) % 250) + Math.floor(Math.random() * 4);
+      if (host > 253) host = 2 + Math.floor(Math.random() * 240);
+      return '10.66.0.' + host + '/32';
+    }
+
+    /* وضعیت اولیه: لیست کانفیگ‌ها کاملاً خالی ([]) بدون هیچ کانفیگ پیش‌فرض */
+    function getDefaultState() {
+      return {
+        settings: {
+          adminUser: 'misi4582_1347',
+          adminPass: 'WireGuard4582',
+          defaultDns: '1.1.1.1, 8.8.8.8',
+          channelHandle: '@WireGuard4582'
+        },
+        servers: [
+          {
+            id: 'srv-de-1',
+            name: 'آلمان تانل',
+            endpoint: 'de1.wireguard4582.net:51820',
+            publicKey: '9xK4mN7pR2vL8wQ5zB3tY6hJ1cF0dS4aE8gH2jK5lM9=',
+            active: true
+          },
+          {
+            id: 'srv-nl-2',
+            name: 'هلند مستقیم',
+            endpoint: 'nl2.wireguard4582.net:51820',
+            publicKey: '3pL8vC2xZ9mN4bV6qW1eR7tY0uI5oP2aS8dF4gH6jK1=',
+            active: true
+          },
+          {
+            id: 'srv-fi-3',
+            name: 'فنلاند تانل _مستقیم',
+            endpoint: 'fi3.wireguard4582.net:51820',
+            publicKey: '7qW2eR5tY8uI1oP4aS7dF0gH3jK6lZ9xC2vB5nM8qW4=',
+            active: true
+          },
+          {
+            id: 'srv-tr-4',
+            name: 'ترکیه اسپوف',
+            endpoint: 'tr4.wireguard4582.net:51820',
+            publicKey: '5zX8cV1bN4mK7jH0gF3dS6aP9oI2uY5tR8eW1qA4sD7=',
+            active: true
+          }
+        ],
+        configs: []
+      };
+    }
+
+    function loadState() {
+      var fallback = getDefaultState();
+      try {
+        var raw = safeGet(window.localStorage, STORAGE_KEY);
+        if (!raw) return fallback;
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.configs) && Array.isArray(parsed.servers) && parsed.settings) {
+          return parsed;
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    var state = loadState();
+
+    function getChannelHandle() {
+      var ch = (state && state.settings && state.settings.channelHandle) ? String(state.settings.channelHandle).trim() : '@WireGuard4582';
+      if (!ch) return '@WireGuard4582';
+      return ch.charAt(0) === '@' ? ch : '@' + ch;
+    }
+
+    function saveState() {
+      safeSet(window.localStorage, STORAGE_KEY, JSON.stringify(state));
+      try { renderAll(); } catch (e) {}
+    }
+
+    /* نمایش اعلان شناور */
+    function showToast(msg, type) {
+      var container = document.getElementById('toastContainer');
+      if (!container) return;
+      var el = document.createElement('div');
+      var bg = 'rgba(10,16,38,0.96)';
+      var border = 'rgba(56,189,248,0.45)';
+      if (type === 'error') border = 'rgba(248,113,113,0.6)';
+      if (type === 'warning') border = 'rgba(251,191,36,0.6)';
+      el.style.cssText = 'background:' + bg + ';border:1px solid ' + border + ';color:#f8fafc;padding:12px 14px;border-radius:12px;font-size:12px;box-shadow:0 10px 25px rgba(0,0,0,0.55);pointer-events:auto;';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 3400);
+    }
+
+    /* ورود به پنل با پشتیبانی از misi4582_1347 / WireGuard4582 یا برعکس و رمز سفارشی */
+    function doLogin() {
+      var uInput = document.getElementById('loginUsername');
+      var pInput = document.getElementById('loginPassword');
+      var errEl = document.getElementById('loginError');
+
+      var u = uInput ? String(uInput.value || '').trim() : '';
+      var p = pInput ? String(pInput.value || '').trim() : '';
+
+      var cfgUser = (state && state.settings && state.settings.adminUser) ? String(state.settings.adminUser).trim() : 'misi4582_1347';
+      var cfgPass = (state && state.settings && state.settings.adminPass) ? String(state.settings.adminPass).trim() : 'WireGuard4582';
+
+      var validPair1 = (u === 'misi4582_1347' && p === 'WireGuard4582');
+      var validPair2 = (u === 'WireGuard4582' && p === 'misi4582_1347');
+      var validCustom = (u === cfgUser && p === cfgPass);
+
+      if (validPair1 || validPair2 || validCustom) {
+        if (errEl) errEl.style.display = 'none';
+        safeSet(window.localStorage, AUTH_KEY, '1');
+        safeSet(window.sessionStorage, AUTH_KEY, '1');
+
+        var loginScreen = document.getElementById('loginScreen');
+        var appScreen = document.getElementById('appScreen');
+        if (loginScreen) loginScreen.style.display = 'none';
+        if (appScreen) appScreen.style.display = 'flex';
+
+        try { renderAll(); } catch (e) {}
+        showToast('خوش آمدید به پنل WireGuard4582', 'success');
+      } else {
+        if (errEl) errEl.style.display = 'block';
+      }
+    }
+
+    function doLogout() {
+      safeRemove(window.localStorage, AUTH_KEY);
+      safeRemove(window.sessionStorage, AUTH_KEY);
+      var appScreen = document.getElementById('appScreen');
+      var loginScreen = document.getElementById('loginScreen');
+      if (appScreen) appScreen.style.display = 'none';
+      if (loginScreen) loginScreen.style.display = 'flex';
+    }
+
+    function switchTab(tabName) {
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].style.display = 'none';
+      }
+      var target = document.getElementById('tab-' + tabName);
+      if (target) target.style.display = 'block';
+
+      var navBtns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < navBtns.length; j++) {
+        if (navBtns[j].getAttribute('data-tab') === tabName) {
+          navBtns[j].classList.add('active');
+        } else {
+          navBtns[j].classList.remove('active');
+        }
+      }
+      try { renderAll(); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ساخت متن واقعی کانفیگ WireGuard (.conf) */
+    function buildConfText(cfg, srvOverride) {
+      var srv = srvOverride || findServerById(cfg.serverId) || {
+        name: cfg.serverName,
+        endpoint: cfg.endpoint,
+        publicKey: cfg.serverPubKey
+      };
+      var ch = getChannelHandle();
+      return [
+        '# WireGuard4582 | ' + ch,
+        '# Config: ' + cfg.name + ' | Server: ' + srv.name + ' | Base: ' + (cfg.baseType || 'تانل'),
+        '# Volume: ' + cfg.volumeGB + ' GB | Validity: ' + cfg.daysLeft + ' Days | SIM: ' + cfg.sim,
+        '[Interface]',
+        'PrivateKey = ' + cfg.privateKey,
+        'Address = ' + cfg.ip,
+        'DNS = ' + (cfg.dns || state.settings.defaultDns || '1.1.1.1, 8.8.8.8'),
+        'MTU = ' + (cfg.mtu || 1280),
+        '',
+        '[Peer]',
+        'PublicKey = ' + (srv.publicKey || cfg.serverPubKey),
+        'PresharedKey = ' + cfg.presharedKey,
+        'Endpoint = ' + (srv.endpoint || cfg.endpoint),
+        'AllowedIPs = 0.0.0.0/0, ::/0',
+        'PersistentKeepalive = 25'
+      ].join('\n');
+    }
+
+    /* ترسیم بارکد ماتریسی آفلاین روی Canvas بدون وابستگی به اینترنت */
+    function drawOfflineQR(canvas, content) {
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var size = canvas.width || 220;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      var cells = 25;
+      var pad = 14;
+      var cellSize = Math.floor((size - pad * 2) / cells);
+      var offset = Math.floor((size - cellSize * cells) / 2);
+
+      var hash = 2166136261;
+      for (var i = 0; i < content.length; i++) {
+        hash ^= content.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function drawFinder(r0, c0) {
+        for (var r = 0; r < 7; r++) {
+          for (var c = 0; c < 7; c++) {
+            var isBorder = (r === 0 || r === 6 || c === 0 || c === 6);
+            var isCenter = (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+            ctx.fillStyle = (isBorder || isCenter) ? '#050814' : '#ffffff';
+            ctx.fillRect(offset + (c0 + c) * cellSize, offset + (r0 + r) * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, cells - 7);
+      drawFinder(cells - 7, 0);
+
+      for (var r = 0; r < cells; r++) {
+        for (var c = 0; c < cells; c++) {
+          var inTopLeft = (r < 8 && c < 8);
+          var inTopRight = (r < 8 && c >= cells - 8);
+          var inBottomLeft = (r >= cells - 8 && c < 8);
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          var charCode = content.charCodeAt((r * cells + c) % content.length) || 65;
+          var mix = ((hash >>> ((r + c) % 24)) ^ (r * 31 + c * 17 + charCode)) & 1;
+          ctx.fillStyle = mix ? '#050814' : '#ffffff';
+          ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    /* کدگذاری و رمزگشایی داده‌های کانفیگ در لینک اشتراکی ساب (#sub=...) */
+    function encodeSubPayload(cfg, srvList) {
+      var payload = {
+        c: cfg,
+        s: srvList || state.servers || [],
+        ch: getChannelHandle(),
+        ts: Date.now()
+      };
+      var jsonStr = JSON.stringify(payload);
+      var bytes = new TextEncoder().encode(jsonStr);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSubPayload(encoded) {
+      try {
+        if (!encoded) return null;
+        var b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var jsonStr = new TextDecoder().decode(bytes);
+        var parsed = JSON.parse(jsonStr);
+        if (parsed && parsed.c && parsed.c.name) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    /* ساخت لینک اشتراکی با window.location.origin + window.location.pathname + '#sub=' + ... */
+    function buildSubscriptionUrl(cfg) {
+      var encoded = encodeSubPayload(cfg, state.servers);
+      var baseUrl = window.location.origin + window.location.pathname;
+      return baseUrl + '#sub=' + encoded;
+    }
+
+    function copyText(text, customMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(customMsg || 'کانفیگ کپی شد.', 'success');
+      } catch (e) {
+        showToast('خطا در کپی کردن.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* کلیک روی «لینک ساب»: ساخت لینک با origin+pathname+#sub= و کپی خودکار در کلیپ‌بورد */
+    function triggerSubscriptionLink(cfgId, shouldOpenModal) {
+      var cfg = findConfigById(cfgId);
+      if (!cfg) return;
+      var encoded = encodeSubPayload(cfg, state.servers);
+      var subUrl = window.location.origin + window.location.pathname + '#sub=' + encoded;
+      try {
+        window.history.replaceState(null, '', window.location.pathname + '#sub=' + encoded);
+      } catch (e) {
+        window.location.hash = 'sub=' + encoded;
+      }
+      copyText(subUrl, 'لینک ساب در کلیپ‌بورد کپی شد.');
+      if (shouldOpenModal !== false) {
+        openSubModal(cfg.id, { c: cfg, s: state.servers, ch: getChannelHandle(), ts: Date.now() }, subUrl);
+      }
+    }
+
+    /* دانلود فایل واقعی فقط با پسوند .conf (هرگز .txt نیست) */
+    function downloadConfFile(cfg, srvOverride, labelSuffix) {
+      var text = buildConfText(cfg, srvOverride);
+      var blob = new Blob([text], { type: 'application/x-wireguard-profile;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var baseName = String(cfg.name || 'WireGuard4582').replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, '_');
+      var extra = labelSuffix ? '_' + String(labelSuffix).replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, '_') : '';
+      var fileName = baseName + extra + '.conf';
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل ' + fileName + ' دانلود شد.', 'info');
+    }
+
+    function findConfigById(id) {
+      for (var i = 0; i < state.configs.length; i++) {
+        if (state.configs[i].id === id) return state.configs[i];
+      }
+      return null;
+    }
+
+    function findServerById(id) {
+      for (var i = 0; i < state.servers.length; i++) {
+        if (state.servers[i].id === id) return state.servers[i];
+      }
+      return null;
+    }
+
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+
+    /* باز کردن نمای لینک ساب با نام کانفیگ، وضعیت، حجم، تاریخ/روز/زمان، لوکیشن‌ها، @WireGuard4582 و سرورها */
+    function openSubModal(cfgId, payloadOverride, explicitUrl) {
+      var payload = payloadOverride || null;
+      var cfg = payload ? payload.c : findConfigById(cfgId);
+      if (!cfg) return;
+      activeSubConfigId = cfg.id;
+      activeSubPayload = payload;
+
+      var subUrl = explicitUrl || buildSubscriptionUrl(cfg);
+      var shareInput = document.getElementById('subShareUrlInput');
+      if (shareInput) shareInput.value = subUrl;
+
+      var channelText = (payload && payload.ch) ? payload.ch : getChannelHandle();
+      document.getElementById('subChannelBadge').textContent = channelText;
+      document.getElementById('subChartChannel').textContent = channelText;
+      document.getElementById('subConfigTitle').textContent = cfg.name;
+
+      var statusEl = document.getElementById('subStatusBadge');
+      if (cfg.active !== false) {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-sm font-bold text-emerald-400';
+        statusEl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>فعال';
+      } else {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-sm font-bold text-red-400';
+        statusEl.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>غیرفعال';
+      }
+
+      /* حجم کانفیگ */
+      var displayVol = Number(cfg.volumeGB) || 8;
+      document.getElementById('subVolumeValue').textContent = displayVol + ' GB';
+      document.getElementById('subVolumeBadgeNum').textContent = displayVol;
+      document.getElementById('subTotalPanelVolume').textContent = 'حجم پنل: نامحدود';
+      document.getElementById('subRemainingDaysNum').textContent = cfg.daysLeft || 30;
+      document.getElementById('subRemainingDaysText').textContent = 'مدت اعتبار: ' + (cfg.daysLeft || 30) + ' روز • کاربران: ' + (cfg.users || 1);
+
+      /* تاریخ، روز هفته و زمان */
+      var now = (payload && payload.ts) ? new Date(payload.ts) : new Date();
+      var dayNames = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+      var dayLabel = dayNames[now.getDay()] || '';
+      var dateFormatted = '';
+      var timeFormatted = '';
+      try {
+        dateFormatted = now.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+        timeFormatted = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (e) {
+        dateFormatted = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate();
+        timeFormatted = now.getHours() + ':' + now.getMinutes();
+      }
+      document.getElementById('subDayName').textContent = 'روز هفته: ' + dayLabel;
+      document.getElementById('subDateValue').textContent = 'تاریخ: ' + dateFormatted;
+      document.getElementById('subTimeValue').textContent = 'زمان: ' + timeFormatted;
+
+      /* لوکیشن کانفیگ‌ها */
+      var srvSource = (payload && Array.isArray(payload.s) && payload.s.length) ? payload.s : state.servers;
+      var locNames = [];
+      for (var s = 0; s < srvSource.length; s++) {
+        if (locNames.indexOf(srvSource[s].name) === -1) locNames.push(srvSource[s].name);
+      }
+      document.getElementById('subPrimaryLocation').textContent = cfg.serverName;
+      document.getElementById('subLocationsList').textContent = locNames.length ? ('لوکیشن‌ها: ' + locNames.join(' • ')) : cfg.serverName;
+
+      /* سرورها در پایین صفحه ساب با سه دکمه: بارکد کانفیگ | دانلود کانفیگ | کپی کانفیگ */
+      var srvContainer = document.getElementById('subServersContainer');
+      srvContainer.innerHTML = '';
+      var listToRender = srvSource.length ? srvSource : [{ id: 'default', name: cfg.serverName, endpoint: cfg.endpoint, publicKey: cfg.serverPubKey, active: true }];
+
+      for (var k = 0; k < listToRender.length; k++) {
+        (function (srv) {
+          var isSrvActive = srv.active !== false;
+          var card = document.createElement('div');
+          card.className = 'p-4 rounded-2xl bg-slate-950/85 border border-white/10 space-y-3';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+
+          var titleWrap = document.createElement('div');
+          var sTitle = document.createElement('div');
+          sTitle.className = 'text-sm font-extrabold text-white';
+          sTitle.textContent = srv.name;
+          var sEnd = document.createElement('div');
+          sEnd.className = 'text-[11px] text-slate-400 font-mono dir-ltr mt-0.5';
+          sEnd.textContent = srv.endpoint;
+          titleWrap.appendChild(sTitle);
+          titleWrap.appendChild(sEnd);
+
+          var stBadge = document.createElement('span');
+          stBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full ' + (isSrvActive ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+          stBadge.textContent = isSrvActive ? 'فعال' : 'غیرفعال';
+
+          topRow.appendChild(titleWrap);
+          topRow.appendChild(stBadge);
+
+          var btnRow = document.createElement('div');
+          btnRow.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1';
+
+          var btnBarcode = document.createElement('button');
+          btnBarcode.type = 'button';
+          btnBarcode.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition cursor-pointer';
+          btnBarcode.textContent = 'بارکد کانفیگ';
+          btnBarcode.onclick = function () { openQrModal(cfg.id, srv, cfg); };
+
+          var btnDownload = document.createElement('button');
+          btnDownload.type = 'button';
+          btnDownload.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition cursor-pointer';
+          btnDownload.textContent = 'دانلود کانفیگ';
+          btnDownload.onclick = function () { downloadConfFile(cfg, srv, srv.name); };
+
+          var btnCopy = document.createElement('button');
+          btnCopy.type = 'button';
+          btnCopy.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white/10 text-slate-100 border border-white/15 hover:bg-white/20 transition cursor-pointer';
+          btnCopy.textContent = 'کپی کانفیگ';
+          btnCopy.onclick = function () { copyText(buildConfText(cfg, srv)); };
+
+          btnRow.appendChild(btnBarcode);
+          btnRow.appendChild(btnDownload);
+          btnRow.appendChild(btnCopy);
+
+          card.appendChild(topRow);
+          card.appendChild(btnRow);
+          srvContainer.appendChild(card);
+        })(listToRender[k]);
+      }
+
+      openModal('subModal');
+    }
+
+    function downloadActiveSubConf() {
+      var cfg = (activeSubPayload && activeSubPayload.c) ? activeSubPayload.c : findConfigById(activeSubConfigId);
+      if (cfg) {
+        var srv = findServerById(cfg.serverId);
+        downloadConfFile(cfg, srv, 'Sub');
+      }
+    }
+
+    function openQrModal(cfgId, srvOverride, directCfg) {
+      var cfg = directCfg || ((activeSubPayload && activeSubPayload.c && activeSubPayload.c.id === cfgId) ? activeSubPayload.c : findConfigById(cfgId));
+      if (!cfg) return;
+      activeModalConfigId = cfg.id;
+      var activeSrv = srvOverride || findServerById(cfg.serverId) || {
+        name: cfg.serverName,
+        endpoint: cfg.endpoint,
+        publicKey: cfg.serverPubKey
+      };
+      var text = buildConfText(cfg, activeSrv);
+      document.getElementById('qrModalTitle').textContent = 'بارکد کانفیگ: ' + cfg.name;
+      document.getElementById('qrModalServer').textContent = activeSrv.name;
+      document.getElementById('qrModalVolume').textContent = cfg.volumeGB + ' GB';
+      document.getElementById('qrModalDays').textContent = cfg.daysLeft + ' روز';
+      document.getElementById('qrModalSim').textContent = cfg.sim;
+      document.getElementById('qrModalText').value = text;
+      drawOfflineQR(document.getElementById('qrCanvas'), text);
+      openModal('qrModal');
+    }
+
+    function downloadActiveModalConf() {
+      var cfg = (activeSubPayload && activeSubPayload.c && activeSubPayload.c.id === activeModalConfigId) ? activeSubPayload.c : findConfigById(activeModalConfigId);
+      if (cfg) {
+        var srv = findServerById(cfg.serverId);
+        downloadConfFile(cfg, srv);
+      }
+    }
+
+    function openEditModal(cfgId) {
+      var cfg = findConfigById(cfgId);
+      if (!cfg) return;
+      document.getElementById('editCfgId').value = cfg.id;
+      document.getElementById('editCfgName').value = cfg.name;
+      document.getElementById('editCfgVolume').value = cfg.volumeGB;
+      document.getElementById('editCfgDays').value = cfg.daysLeft;
+      document.getElementById('editCfgUsers').value = cfg.users;
+      document.getElementById('editCfgSim').value = cfg.sim;
+      document.getElementById('editCfgBase').value = cfg.baseType || 'تانل';
+      openModal('editModal');
+    }
+
+    function saveEditConfig() {
+      var id = document.getElementById('editCfgId').value;
+      var cfg = findConfigById(id);
+      if (!cfg) return;
+      cfg.name = (document.getElementById('editCfgName').value || '').trim() || cfg.name;
+      cfg.volumeGB = parseFloat(document.getElementById('editCfgVolume').value) || cfg.volumeGB;
+      cfg.daysLeft = parseInt(document.getElementById('editCfgDays').value, 10) || cfg.daysLeft;
+      cfg.users = parseInt(document.getElementById('editCfgUsers').value, 10) || cfg.users;
+      cfg.sim = document.getElementById('editCfgSim').value;
+      cfg.baseType = document.getElementById('editCfgBase').value || cfg.baseType || 'تانل';
+      closeModal('editModal');
+      saveState();
+      showToast('تغییرات ذخیره شد.', 'success');
+    }
+
+    function confirmDelete(msg, fn) {
+      document.getElementById('confirmMessage').textContent = msg;
+      pendingConfirmAction = fn;
+      openModal('confirmModal');
+    }
+
+    function executeConfirm() {
+      var fn = pendingConfirmAction;
+      pendingConfirmAction = null;
+      closeModal('confirmModal');
+      if (typeof fn === 'function') fn();
+    }
+
+    /* ساخت کانفیگ جدید: اجازه ساخت نام‌های تکراری بدون هشدار و نمایش فوری در بالای لیست‌ها */
+    function createNewConfig() {
+      var name = (document.getElementById('cfgName').value || '').trim();
+      if (!name) {
+        showToast('لطفاً نام کانفیگ را وارد کنید.', 'error');
+        return;
+      }
+      var srvId = document.getElementById('cfgServer').value;
+      var srv = findServerById(srvId) || state.servers[0];
+      if (!srv) {
+        showToast('هیچ سروری وجود ندارد.', 'error');
+        return;
+      }
+
+      var volumeGB = parseFloat(document.getElementById('cfgVolume').value) || 8;
+      var daysLeft = parseInt(document.getElementById('cfgDays').value, 10) || 30;
+      var users = parseInt(document.getElementById('cfgUsers').value, 10) || 1;
+      var sim = document.getElementById('cfgSim').value;
+      var baseType = document.getElementById('cfgBase').value;
+
+      var mtu = 1280;
+      var dns = state.settings.defaultDns || '1.1.1.1, 8.8.8.8';
+      if (baseType === 'تانل') { mtu = 1360; dns = '1.1.1.1, 1.0.0.1'; }
+      else if (baseType === 'تانل _مستقیم') { mtu = 1380; dns = '1.1.1.1, 8.8.8.8'; }
+      else if (baseType === 'مستقیم') { mtu = 1420; dns = '8.8.8.8, 8.8.4.4'; }
+      else if (baseType === 'اسپوف') { mtu = 1240; dns = '9.9.9.9, 149.112.112.112'; }
+
+      var newCfg = {
+        id: 'cfg-' + Date.now() + '-' + Math.floor(Math.random() * 100000),
+        name: name,
+        serverId: srv.id,
+        serverName: srv.name,
+        endpoint: srv.endpoint,
+        serverPubKey: srv.publicKey,
+        ip: generateIP(state.configs.length),
+        privateKey: generateKey(),
+        publicKey: generateKey(),
+        presharedKey: generateKey(),
+        dns: dns,
+        mtu: mtu,
+        volumeGB: volumeGB,
+        daysLeft: daysLeft,
+        users: users,
+        sim: sim,
+        baseType: baseType,
+        active: true
+      };
+
+      state.configs.unshift(newCfg);
+      document.getElementById('cfgName').value = '';
+      saveState();
+      showToast('کانفیگ «' + newCfg.name + '» ساخته و در بالای لیست قرار گرفت.', 'success');
+      switchTab('dashboard');
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-filter') === f) {
+          btns[i].className = 'filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer';
+        } else {
+          btns[i].className = 'filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 cursor-pointer';
+        }
+      }
+      renderConfigsGrid();
+    }
+
+    function saveDnsSettings() {
+      state.settings.defaultDns = (document.getElementById('setDefaultDns').value || '').trim() || '1.1.1.1, 8.8.8.8';
+      var ch = (document.getElementById('setPanelChannel').value || '').trim() || '@WireGuard4582';
+      state.settings.channelHandle = ch.charAt(0) === '@' ? ch : '@' + ch;
+      saveState();
+      showToast('تنظیمات DNS و کانال ذخیره شد.', 'success');
+    }
+
+    function saveCredentials() {
+      var u = (document.getElementById('setAdminUser').value || '').trim();
+      var p = (document.getElementById('setAdminPass').value || '').trim();
+      if (!u) {
+        showToast('نام کاربری نمی‌تواند خالی باشد.', 'error');
+        return;
+      }
+      state.settings.adminUser = u;
+      if (p) state.settings.adminPass = p;
+      document.getElementById('setAdminPass').value = '';
+      saveState();
+      showToast('اطلاعات ورود بروزرسانی شد.', 'success');
+    }
+
+    /* پشتیبان‌گیری و بازیابی JSON */
+    function exportJsonBackup() {
+      try {
+        var backupObj = {
+          brand: 'WireGuard4582',
+          channel: getChannelHandle(),
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        var blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'WireGuard4582_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('فایل پشتیبان JSON دانلود شد.', 'success');
+      } catch (e) {
+        showToast('خطا در ایجاد فایل پشتیبان JSON.', 'error');
+      }
+    }
+
+    function triggerJsonImport() {
+      var inp = document.getElementById('jsonRestoreInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function handleJsonFileSelect(ev) {
+      var file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (loadEv) {
+        try {
+          var parsed = JSON.parse(String(loadEv.target.result || ''));
+          var nextData = (parsed && parsed.data) ? parsed.data : parsed;
+          if (nextData && Array.isArray(nextData.configs) && Array.isArray(nextData.servers) && nextData.settings) {
+            state = nextData;
+            saveState();
+            showToast('نسخه پشتیبان JSON با موفقیت بازیابی شد.', 'success');
+          } else {
+            showToast('ساختار فایل JSON معتبر نیست.', 'error');
+          }
+        } catch (e) {
+          showToast('خطا در خواندن فایل JSON.', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function resetPanelData() {
+      confirmDelete('آیا می‌خواهید تمام داده‌های پنل به حالت اولیه بازنشانی شوند؟', function () {
+        state = getDefaultState();
+        saveState();
+        showToast('داده‌های پنل به حالت اولیه بازگشت.', 'info');
+      });
+    }
+
+    function openAddServerModal() {
+      document.getElementById('serverModalTitle').textContent = 'افزودن سرور جدید';
+      document.getElementById('srvEditId').value = '';
+      document.getElementById('srvNameInput').value = '';
+      document.getElementById('srvEndpointInput').value = '';
+      document.getElementById('srvPubKeyInput').value = generateKey();
+      openModal('serverModal');
+    }
+
+    function openEditServerModal(srvId) {
+      var srv = findServerById(srvId);
+      if (!srv) return;
+      document.getElementById('serverModalTitle').textContent = 'ویرایش سرور';
+      document.getElementById('srvEditId').value = srv.id;
+      document.getElementById('srvNameInput').value = srv.name;
+      document.getElementById('srvEndpointInput').value = srv.endpoint;
+      document.getElementById('srvPubKeyInput').value = srv.publicKey;
+      openModal('serverModal');
+    }
+
+    function saveServer() {
+      var editId = document.getElementById('srvEditId').value;
+      var n = (document.getElementById('srvNameInput').value || '').trim();
+      var ep = (document.getElementById('srvEndpointInput').value || '').trim();
+      var pk = (document.getElementById('srvPubKeyInput').value || '').trim() || generateKey();
+      if (!n || !ep) {
+        showToast('نام سرور و Endpoint الزامی است.', 'error');
+        return;
+      }
+      if (editId) {
+        for (var i = 0; i < state.servers.length; i++) {
+          if (state.servers[i].id === editId) {
+            state.servers[i].name = n;
+            state.servers[i].endpoint = ep;
+            state.servers[i].publicKey = pk;
+            break;
+          }
+        }
+        showToast('سرور ویرایش شد.', 'success');
+      } else {
+        state.servers.push({ id: 'srv-' + Date.now(), name: n, endpoint: ep, publicKey: pk, active: true });
+        showToast('سرور جدید اضافه شد.', 'success');
+      }
+      closeModal('serverModal');
+      saveState();
+    }
+
+    function syncChannelLabels() {
+      var ch = getChannelHandle();
+      var els = document.querySelectorAll('.sidebar-channel');
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = ch;
+      }
+    }
+
+    function renderAll() {
+      syncChannelLabels();
+
+      var total = state.configs.length;
+      var active = 0;
+      for (var i = 0; i < total; i++) {
+        if (state.configs[i].active) active++;
+      }
+      document.getElementById('statTotalConfigs').textContent = total;
+      document.getElementById('statActiveConfigs').textContent = active;
+      document.getElementById('statTotalVolume').textContent = 'نامحدود';
+      document.getElementById('statTotalServers').textContent = state.servers.length;
+
+      var srvSelect = document.getElementById('cfgServer');
+      srvSelect.innerHTML = '';
+      for (var s = 0; s < state.servers.length; s++) {
+        var srv = state.servers[s];
+        var opt = document.createElement('option');
+        opt.value = srv.id;
+        opt.textContent = srv.name + (srv.active === false ? ' (غیرفعال)' : '');
+        srvSelect.appendChild(opt);
+      }
+
+      renderRecentConfigs();
+      renderConfigsGrid();
+      renderSettings();
+    }
+
+    function renderRecentConfigs() {
+      var container = document.getElementById('recentConfigsList');
+      container.innerHTML = '';
+      var slice = state.configs.slice(0, 6);
+      if (!slice.length) {
+        container.innerHTML = '<div class="text-xs text-slate-500 text-center py-6">هنوز کانفیگی ثبت نشده است.</div>';
+        return;
+      }
+      for (var i = 0; i < slice.length; i++) {
+        (function (cfg) {
+          var row = document.createElement('div');
+          row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/75 border border-white/5 hover:border-cyan-500/30 transition';
+
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-3 min-w-0';
+          var dot = document.createElement('span');
+          dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (cfg.active ? 'bg-emerald-400' : 'bg-red-400');
+          var textWrap = document.createElement('div');
+          textWrap.className = 'min-w-0';
+          var title = document.createElement('div');
+          title.className = 'text-sm font-bold text-white truncate';
+          title.textContent = cfg.name;
+          var sub = document.createElement('div');
+          sub.className = 'text-[11px] text-slate-400 truncate';
+          sub.textContent = cfg.serverName + ' • ' + (cfg.baseType || 'تانل') + ' • ' + cfg.volumeGB + ' GB • ' + cfg.sim;
+          textWrap.appendChild(title);
+          textWrap.appendChild(sub);
+          left.appendChild(dot);
+          left.appendChild(textWrap);
+
+          var actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+
+          var bSub = document.createElement('button');
+          bSub.type = 'button';
+          bSub.className = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 hover:bg-purple-500/30 cursor-pointer';
+          bSub.textContent = 'لینک ساب';
+          bSub.onclick = function () { triggerSubscriptionLink(cfg.id, true); };
+
+          var bQr = document.createElement('button');
+          bQr.type = 'button';
+          bQr.className = 'px-3 py-1.5 rounded-lg text-[11px] bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 cursor-pointer';
+          bQr.textContent = 'بارکد / جزئیات';
+          bQr.onclick = function () { openQrModal(cfg.id); };
+
+          var bCopy = document.createElement('button');
+          bCopy.type = 'button';
+          bCopy.className = 'px-3 py-1.5 rounded-lg text-[11px] bg-white/10 text-slate-200 hover:bg-white/20 cursor-pointer';
+          bCopy.textContent = 'کپی';
+          bCopy.onclick = function () { copyText(buildConfText(cfg)); };
+
+          var bDl = document.createElement('button');
+          bDl.type = 'button';
+          bDl.className = 'px-3 py-1.5 rounded-lg text-[11px] bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 cursor-pointer';
+          bDl.textContent = 'دانلود .conf';
+          bDl.onclick = function () { downloadConfFile(cfg); };
+
+          actions.appendChild(bSub);
+          actions.appendChild(bQr);
+          actions.appendChild(bCopy);
+          actions.appendChild(bDl);
+          row.appendChild(left);
+          row.appendChild(actions);
+          container.appendChild(row);
+        })(slice[i]);
+      }
+    }
+
+    function renderConfigsGrid() {
+      var grid = document.getElementById('configsGrid');
+      var q = (document.getElementById('searchConfigsInput').value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      var filtered = [];
+      for (var i = 0; i < state.configs.length; i++) {
+        var c = state.configs[i];
+        if (currentFilter === 'active' && !c.active) continue;
+        if (currentFilter === 'disabled' && c.active) continue;
+        if (q) {
+          var hay = (c.name + ' ' + c.serverName + ' ' + c.sim + ' ' + (c.baseType || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        filtered.push(c);
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="md:col-span-2 glass-card p-10 text-center text-sm text-slate-400">کانفیگی با این مشخصات یافت نشد.</div>';
+        return;
+      }
+
+      for (var j = 0; j < filtered.length; j++) {
+        (function (cfg) {
+          var card = document.createElement('div');
+          card.className = 'glass-card p-5 space-y-4';
+
+          var head = document.createElement('div');
+          head.className = 'flex items-start justify-between gap-2';
+          head.innerHTML =
+            '<div class="min-w-0">' +
+              '<h4 class="text-base font-bold text-white truncate cfg-n"></h4>' +
+              '<p class="text-[11px] text-slate-400 mt-0.5 cfg-s"></p>' +
+            '</div>' +
+            '<span class="text-[11px] px-2.5 py-1 rounded-full shrink-0 ' + (cfg.active ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-red-500/15 text-red-300 border border-red-500/30') + '">' + (cfg.active ? 'فعال' : 'غیرفعال') + '</span>';
+          head.querySelector('.cfg-n').textContent = cfg.name;
+          head.querySelector('.cfg-s').textContent = cfg.serverName + ' • ' + cfg.sim + ' • ' + (cfg.baseType || 'تانل');
+
+          var stats = document.createElement('div');
+          stats.className = 'grid grid-cols-3 gap-2 text-center bg-slate-950/75 rounded-xl p-2.5 border border-white/5';
+          stats.innerHTML =
+            '<div><div class="text-[10px] text-slate-400">حجم</div><div class="text-xs font-bold text-purple-300 mt-0.5">' + cfg.volumeGB + ' GB</div></div>' +
+            '<div><div class="text-[10px] text-slate-400">اعتبار باقی‌مانده</div><div class="text-xs font-bold text-cyan-300 mt-0.5">' + cfg.daysLeft + ' روز</div></div>' +
+            '<div><div class="text-[10px] text-slate-400">کاربران</div><div class="text-xs font-bold text-slate-200 mt-0.5">' + cfg.users + ' نفر</div></div>';
+
+          var btns = document.createElement('div');
+          btns.className = 'flex flex-wrap gap-2';
+
+          function makeBtn(label, cls, fn) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'px-3 py-1.5 rounded-lg text-[11px] cursor-pointer ' + cls;
+            b.textContent = label;
+            b.onclick = fn;
+            return b;
+          }
+
+          btns.appendChild(makeBtn('لینک ساب', 'bg-purple-500/20 text-purple-300 font-bold border border-purple-500/30', function () { triggerSubscriptionLink(cfg.id, true); }));
+          btns.appendChild(makeBtn('بارکد / جزئیات', 'bg-cyan-500/15 text-cyan-300', function () { openQrModal(cfg.id); }));
+          btns.appendChild(makeBtn('کپی', 'bg-white/10 text-slate-200', function () { copyText(buildConfText(cfg)); }));
+          btns.appendChild(makeBtn('دانلود .conf', 'bg-sky-500/20 text-sky-300', function () { downloadConfFile(cfg); }));
+          btns.appendChild(makeBtn('ویرایش', 'bg-indigo-500/15 text-indigo-300', function () { openEditModal(cfg.id); }));
+          btns.appendChild(makeBtn(cfg.active ? 'غیرفعال کردن' : 'فعال کردن', cfg.active ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300', function () {
+            cfg.active = !cfg.active;
+            saveState();
+            showToast('وضعیت کانفیگ تغییر کرد.', 'info');
+          }));
+          btns.appendChild(makeBtn('حذف', 'bg-red-500/15 text-red-300', function () {
+            confirmDelete('آیا از حذف کانفیگ «' + cfg.name + '» اطمینان دارید؟', function () {
+              state.configs = state.configs.filter(function (x) { return x.id !== cfg.id; });
+              saveState();
+              showToast('کانفیگ حذف شد.', 'warning');
+            });
+          }));
+
+          card.appendChild(head);
+          card.appendChild(stats);
+          card.appendChild(btns);
+          grid.appendChild(card);
+        })(filtered[j]);
+      }
+    }
+
+    function renderSettings() {
+      document.getElementById('setDefaultDns').value = state.settings.defaultDns || '1.1.1.1, 8.8.8.8';
+      document.getElementById('setPanelChannel').value = getChannelHandle();
+      document.getElementById('setAdminUser').value = state.settings.adminUser || 'misi4582_1347';
+
+      var usersBox = document.getElementById('usersSummaryList');
+      if (usersBox) {
+        var totalUsers = 0;
+        var simCounts = { 'همراه اول': 0, 'ایرانسل': 0, 'رایتل': 0 };
+        for (var u = 0; u < state.configs.length; u++) {
+          var cItem = state.configs[u];
+          totalUsers += Number(cItem.users) || 1;
+          if (simCounts[cItem.sim] !== undefined) simCounts[cItem.sim] += 1;
+        }
+        usersBox.innerHTML =
+          '<div class="p-3 rounded-xl bg-slate-950/75 border border-white/5"><div class="text-[11px] text-slate-400">مجموع کاربران</div><div class="text-lg font-extrabold text-cyan-300 mt-0.5">' + totalUsers + ' کاربر</div></div>' +
+          '<div class="p-3 rounded-xl bg-slate-950/75 border border-white/5"><div class="text-[11px] text-slate-400">همراه اول</div><div class="text-lg font-extrabold text-white mt-0.5">' + simCounts['همراه اول'] + ' کانفیگ</div></div>' +
+          '<div class="p-3 rounded-xl bg-slate-950/75 border border-white/5"><div class="text-[11px] text-slate-400">ایرانسل</div><div class="text-lg font-extrabold text-purple-300 mt-0.5">' + simCounts['ایرانسل'] + ' کانفیگ</div></div>' +
+          '<div class="p-3 rounded-xl bg-slate-950/75 border border-white/5"><div class="text-[11px] text-slate-400">رایتل</div><div class="text-lg font-extrabold text-emerald-300 mt-0.5">' + simCounts['رایتل'] + ' کانفیگ</div></div>';
+      }
+
+      var srvList = document.getElementById('serversList');
+      srvList.innerHTML = '';
+      for (var i = 0; i < state.servers.length; i++) {
+        (function (srv) {
+          var isAct = srv.active !== false;
+          var box = document.createElement('div');
+          box.className = 'p-3.5 rounded-xl bg-slate-950/75 border border-white/10 flex items-center justify-between gap-2';
+
+          var info = document.createElement('div');
+          info.className = 'min-w-0';
+          info.innerHTML =
+            '<div class="text-sm font-bold text-white flex items-center gap-2">' +
+              '<span class="srv-n truncate"></span>' +
+              '<span class="text-[10px] px-2 py-0.5 rounded-full ' + (isAct ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300') + '">' + (isAct ? 'فعال' : 'غیرفعال') + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] text-slate-400 font-mono dir-ltr truncate mt-0.5 srv-e"></div>';
+          info.querySelector('.srv-n').textContent = srv.name;
+          info.querySelector('.srv-e').textContent = srv.endpoint;
+
+          var act = document.createElement('div');
+          act.className = 'flex gap-1.5 shrink-0';
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] bg-sky-500/15 text-sky-300 cursor-pointer';
+          editBtn.textContent = 'ویرایش';
+          editBtn.onclick = function () { openEditServerModal(srv.id); };
+
+          var toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] bg-white/10 text-slate-200 cursor-pointer';
+          toggleBtn.textContent = isAct ? 'غیرفعال' : 'فعال';
+          toggleBtn.onclick = function () {
+            srv.active = !isAct;
+            saveState();
+          };
+
+          act.appendChild(editBtn);
+          act.appendChild(toggleBtn);
+          box.appendChild(info);
+          box.appendChild(act);
+          srvList.appendChild(box);
+        })(state.servers[i]);
+      }
+    }
+
+    function initApp() {
+      var uEl = document.getElementById('loginUsername');
+      var pEl = document.getElementById('loginPassword');
+      if (uEl) {
+        uEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
+        });
+      }
+      if (pEl) {
+        pEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
+        });
+      }
+
+      var loggedIn = (safeGet(window.localStorage, AUTH_KEY) === '1') || (safeGet(window.sessionStorage, AUTH_KEY) === '1');
+      if (loggedIn) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appScreen').style.display = 'flex';
+        try { renderAll(); } catch (e) {}
+      } else {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('appScreen').style.display = 'none';
+      }
+
+      /* باز کردن خودکار نمای لینک ساب وقتی آدرس با #sub=... باز شود */
+      function checkSubHash() {
+        var h = window.location.hash || '';
+        if (h.indexOf('#sub=') === 0) {
+          var decoded = decodeSubPayload(h.slice(5));
+          if (decoded && decoded.c) {
+            openSubModal(decoded.c.id, decoded, window.location.href);
+          }
+        }
+      }
+      checkSubHash();
+      window.addEventListener('hashchange', checkSubHash);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
+```
